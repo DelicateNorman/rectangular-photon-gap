@@ -1,0 +1,14 @@
+cells.py
+endpoint 48 19 4.59264365707575e-08 1.7652535977450674e-11
+endpoint 72 25 4.5926436501470144e-08 1.7652535465871276e-11
+mesh difference [0.00000000e+00 0.00000000e+00 2.95097280e-13 2.42861287e-15]
+24 full vs truncated differences [1.01280995e-09 7.19183740e-10]
+sample ranges [0.80044062 0.01277203] [1.20329167 0.12308125]
+
+reject.py
+mode 4 sign : rejected at assert end.sqrt()+tail*mag(m)<R("1.78e-11")
+last mass term removed : rejected at assert bounds(intensity,24)[1]<R("1.48e-5")**2
+diagonal doubled : rejected at assert sum(mag(x) for x in W.values())<R("1.084") and mag(l)<R(".041")
+constant level removed : rejected at assert res(1)<R("2.12e-15")
+axis reversal : rejected at assert lo>R(".8003")
+no second correction : rejected at assert h2<R(".359")**2

@@ -1,0 +1,23 @@
+# Rectangular penalty comparison, 19 Dec 2026 UTC
+
+09:47. Start with the two unresolved tests in #3520. Use a common penalty tau over all shapes; positivity at every fixed multiplier would imply strict shape comparison. Subtract the exactly squeezed vacuum in a Schur complement test to avoid a spurious loss at small multiplier. Try s=tanh(t/2), where the squeezed vacuum has a particularly simple expansion. Keep a factor of s in every residual and a factor of tau/(tau+constant) where necessary.
+
+09:49. First exploratory script: the diagonal displacement orbit was double counted in the input potential; the check on the earlier optimizer exposed a residual of .055. Correcting its multiplicity reduced the truncated residual below 1.5e-9. A first-section correction v from the earlier oscillator proof makes a Schur estimate plausible on 0<=s<=.172. Next approximate the full square branch by a polynomial in p=tau/(tau+5.46), using its endpoints. Certify deviations by duality, not a claim of convergence of the approximation.
+
+09:50. Using multiplier p=tau/(tau+5.46), approximate the square state with fixed vacuum overlap one, a=h+p e(p), potential p W(p), eigenvalue 1+p l(p). Fitting through degree six reduces the *projected* equation error to roughly 3e-7. At p=1 use the older #3478 trial, with N=192 and orbit radius sqrt(20). The next test is for the full residuals (all oscillator and displacement tails), including limits as p tends to zero or one.
+
+09:52. A second shape correction at s^2, on levels 4 through 24, reduces the typical normalized residual at s=.172 from .83 to .28. Use d=.85 in the antisymmetric character test, and shift the target by gamma p s^2 for the extra penalty. Represent mixed polynomials via exponents i+32j, with individual p degrees below 32 before decoding. Use the full free squeezed vector in the proof; truncate only in bounded multipliers and estimate that tail separately.
+
+09:52. The scalar polynomial in s,p is above .8003; the squared residual is below .1285 on the whole rectangle by tensor Bernstein coefficients. The scalar input omits the free vacuum term exactly via G_s xi_s=0. Only bounded potential terms truncate xi. Need now bound the change to the exact square state, true potential and full squeezed vector, plus a second independent check on all the spectral arithmetic.
+
+09:53. Square comparison: Temple on even tests gives the dual distance below .001 p, using the endpoint residual at p=1 and tau<=47,300,000 for active budgets above 1e-8. Spectral proximity then gives .00121 for the scaled eigenvalue and .0011 in form for the scaled state, in vacuum-overlap normalization. Scalar perturbations can be estimated after explicit division by s^2 using r=r0+s r1. The residual only needs the H-dual bound on even vectors off h. Aim for an explicit constant, bypassing any appeal to a qualitative compactness strip.
+
+09:54. The multiplier increment delta=.02 s^2 appears sufficient to turn a common-penalty bound .02 p s^2 into a global constrained estimate with c=1e-6. Use the square ground state at tau and test the shifted dual by (tau+delta) times the same mean-zero intensity. The increase costs at most .07 delta^2 relative to extrapolation by the derivative. This includes tau=0 exactly; no uniform implicit-function radius is used.
+
+09:55. Replaced exploratory displays by assertions for each square and shape bound. The independent shape computation will work in real position cells using direct displacements and the full scaled Gaussian, without orbit matrices. Also checking whether a change of sign, orbit convention or normalizing factor can slip through.
+
+09:56. Real-cell check used a separate Hermite recursion, a spatial sum for each Zak component and the untruncated squeezed Gaussian. At 24 interior/edge samples, differences from the two certificate polynomial values were below 1.02e-9 and 7.2e-10 respectively. The 48 by 48 and 72 by 72 grids agreed within 3e-13. These are diagnostics, not interval verification.
+
+09:57. The transfer bounds give scalar error <.105, residual error <.017, even block >.11H. The penalty increase costs <.07 delta^2 for delta<=.01; with delta=.02 s^2 this leaves >.000030 s^4 in addition to .004 p s^2. Checked normalization of the reference objective and shape variables separately. Six negative controls started.
+
+10:02. Rechecked the normalization, 1.42 aspect bound, shell ratio, Fourier parity, odd block >.26 and upper intensity tail. The interval checker from #3520 also reconfirmed the wide-aspect margin. All 21 PDF sections fit. The fit reconstructed path.json byte for byte here. Statement is the full inequality for #3520 with c=1e-6 in its cost units, not a claim about oblique lattices.
