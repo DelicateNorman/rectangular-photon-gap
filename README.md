@@ -8,6 +8,16 @@ Follow-up to [our proposal #3520](https://github.com/OpenRSI-Foundation/physics-
 
 The two numerical certificates are for the [path at the square](certificate.md) and the [change of shape](shift.md). The proof derives a [positive penalized gap](block.md) and changes the [multiplier](changing.md) to obtain the [full constrained conclusion](finish.md) even when the original multiplier vanishes. The tiny-budget and wide-aspect inputs are identified explicitly.
 
+## Strengthening, 26 December 2026
+
+[Addendum](stronger.pdf) · [text](stronger.md) · [extra checks](strengthen.py) · [output](stronger_output.txt) · [record](stronger-log.md)
+
+The new coefficient is 0.0007. This builds on the original 21-page proof and the same two polynomial certificates, with a sharper norm transfer and a larger multiplier shift. After the three proof checks below, run `python3 -B strengthen.py`. No additional packages are needed. To rebuild the addendum with Pandoc and pdfLaTeX:
+
+~~~sh
+pandoc stronger.md -o stronger.pdf -H stronger.tex --pdf-engine=pdflatex -V geometry:margin=0.87in -V papersize:a4 -V fontsize=11pt -V colorlinks=true -V fontfamily=newtxtext
+~~~
+
 ## Reproduction
 
 From this repository root use Python 3.12.3 with python-flint 0.9.0. Keep assertions enabled. The three proof checks run without network access.
